@@ -1,18 +1,21 @@
 import express from "express";
 import cors from "cors";
 import { supabase } from "./config/supabase";
+import footballRoutes from "./routes/footballRoutes";
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
+// Rota principal
 app.get("/", (req, res) => {
     res.status(200).json({
         message: "API ClubManager funcionando!"
     });
 });
 
+// Consultar países no Supabase
 app.get("/countries", async (req, res) => {
     const { data, error } = await supabase
         .from("countries")
@@ -23,12 +26,14 @@ app.get("/countries", async (req, res) => {
 
         return res.status(500).json({
             message: "Erro ao consultar países",
-            details: error.message,
-            code: error.code
+            details: error.message
         });
     }
 
     return res.status(200).json(data);
 });
+
+// Rotas da API-Football
+app.use("/football", footballRoutes);
 
 export default app;
