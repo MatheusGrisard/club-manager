@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import { supabase } from "./config/supabase";
 import footballRoutes from "./routes/footballRoutes";
+import clubRoutes from "./routes/clubRoutes";
 
 const app = express();
 
@@ -35,5 +36,8 @@ app.get("/countries", async (req, res) => {
 
 // Rotas da API-Football
 app.use("/football", footballRoutes);
+
+// Rotas do Clubes
+app.use("/clubs", clubRoutes);
 
 export default app;
