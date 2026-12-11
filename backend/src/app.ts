@@ -3,6 +3,7 @@ import cors from "cors";
 import { supabase } from "./config/supabase";
 import footballRoutes from "./routes/footballRoutes";
 import clubRoutes from "./routes/clubRoutes";
+import competitionRoutes from "./routes/competitionRoutes";
 
 const app = express();
 
@@ -39,5 +40,8 @@ app.use("/football", footballRoutes);
 
 // Rotas do Clubes
 app.use("/clubs", clubRoutes);
+
+// Rotas das Competições
+app.use("/competitions", competitionRoutes);
 
 export default app;
